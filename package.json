@@ -1,0 +1,45 @@
+{
+  "name": "gamevault",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "images": "node scripts/optimise-images.mjs",
+    "theme": "astryx theme build src/theme/gamevault.ts",
+    "icons": "node scripts/make-icons.mjs",
+    "postbuild": "node scripts/fix-windows-export.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.36",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.0",
+    "@lucasmarkes/hairline": "^0.5.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.36",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
