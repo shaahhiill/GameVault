@@ -1,0 +1,4 @@
+# Built by `npm run theme`, so GitHub leaves them out of its language count.
+src/theme/gamevault.css linguist-generated
+src/theme/gamevault.js linguist-generated
+src/theme/*.d.ts linguist-generated
