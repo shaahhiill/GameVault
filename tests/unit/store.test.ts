@@ -2,8 +2,10 @@ import {existsSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
 import images from '@/data/images.json';
 import {products} from '@/data/products';
+import {buildIssues, buildTotal, choicesFor, parseBuild, type Build} from '@/lib/builder';
 import {cartCount, cartLines, cartTotal, MAX_QUANTITY, parseCart, parseSaved, withQuantity} from '@/lib/cart';
-import {games, relatedTo, searchProducts, sortProducts, upcoming} from '@/lib/catalogue';
+import {addCompared, compareRows, parseCompared} from '@/lib/compare';
+import {games, parts, relatedTo, searchProducts, sortProducts, upcoming} from '@/lib/catalogue';
 import {createOrder, emptyDetails, parseOrder, validateDetails} from '@/lib/checkout';
 import {applySelection, readSelection} from '@/lib/filters';
 import {formatDate, formatPrice} from '@/lib/format';
@@ -129,5 +131,61 @@ describe('format', () => {
     expect(formatPrice(950)).toBe('Rs 950');
     expect(formatPrice(1234567)).toBe('Rs 1,234,567');
     expect(formatDate('2026-11-19')).toBe('19 November 2026');
+  });
+});
+
+describe('PC builder', () => {
+  const good: Build = {Processors: 'amd-ryzen-5-7600', Motherboards: 'gigabyte-b650-aorus-elite-ax', Memory: 'corsair-vengeance-32gb-ddr5', 'Graphics cards': 'nvidia-geforce-rtx-4060-ti', Storage: 'kingston-nv2-1tb'};
+  const titles = (build: Build) => buildIssues(build).map(({status, title}) => `${status}: ${title}`);
+
+  it('accepts parts that fit and adds up the price', () => {
+    expect(buildIssues(good)).toEqual([]);
+    expect(buildTotal(good)).toBe(62000 + 89000 + 64000 + 195000 + 36000);
+    expect(buildIssues({})).toEqual([]);
+  });
+  it('catches the wrong socket and the wrong memory', () => {
+    expect(titles({...good, Processors: 'intel-core-i7-13700k'})).toEqual(['error: The processor does not fit the motherboard']);
+    expect(titles({...good, Memory: 'kingston-fury-beast-16gb-ddr4'})).toEqual(['error: The memory does not fit the motherboard']);
+  });
+  it('warns about what the parts alone do not show', () => {
+    expect(titles({Processors: 'intel-core-i5-13400f'})).toEqual(['warning: This processor needs a graphics card']);
+    expect(titles({Motherboards: 'msi-a520m-a-pro'})).toEqual(['warning: We do not list an AM4 processor']);
+    expect(titles({Motherboards: 'msi-mag-z790-tomahawk-wifi', Memory: 'kingston-fury-beast-16gb-ddr4'})).toEqual(['warning: Check the memory type with a store']);
+  });
+  it('knows the socket of every processor and board, and the type of all memory', () => {
+    for (const part of parts) {
+      const labels = part.specs.map(([label]) => label);
+      if (part.type === 'Processors') expect(labels, part.slug).toEqual(expect.arrayContaining(['Socket', 'Built-in graphics']));
+      if (part.type === 'Motherboards') expect(labels, part.slug).toContain('Socket');
+      if (part.type === 'Memory') expect(labels, part.slug).toContain('Type');
+    }
+  });
+  it('lists fitting parts first and says why the rest do not fit', () => {
+    const choices = choicesFor('Processors', {Motherboards: 'gigabyte-b650-aorus-elite-ax'});
+    expect(choices.map(({reason}) => reason)).toEqual([null, null, null, ...Array(3).fill('Does not fit your motherboard')]);
+    // A clash elsewhere in the build is not this part's fault.
+    expect(choicesFor('Memory', {...good, Processors: 'intel-core-i7-13700k'})[0]!.reason).toBeNull();
+  });
+  it('cleans damaged saved data', () => {
+    expect(parseBuild({Processors: 'amd-ryzen-5-7600', Memory: 'elden-ring', Storage: 4, Nope: 'x'})).toEqual({Processors: 'amd-ryzen-5-7600'});
+    for (const bad of [null, [], 'x']) expect(parseBuild(bad)).toEqual({});
+  });
+});
+
+describe('compare', () => {
+  const item = (slug: string) => products.find((product) => product.slug === slug)!;
+  it('keeps to one kind of product and four at most', () => {
+    const cards = ['nvidia-geforce-rtx-4090', 'nvidia-geforce-rtx-4080', 'amd-radeon-rx-7900-xt', 'intel-arc-a770-16gb'];
+    expect(addCompared(cards.slice(0, 1), item(cards[1]!))).toEqual({slugs: cards.slice(0, 2), outcome: 'added'});
+    expect(addCompared(cards, item('nvidia-geforce-rtx-4060-ti'))).toEqual({slugs: cards, outcome: 'full'});
+    expect(addCompared(cards, item('playstation-5'))).toEqual({slugs: ['playstation-5'], outcome: 'replaced'});
+    expect(parseCompared([...cards, cards[0], 'nvidia-geforce-rtx-4060-ti'])).toEqual(cards);
+    expect(parseCompared(['elden-ring', 'nope', 3, 'playstation-5', cards[0]])).toEqual(['playstation-5']);
+    expect(parseCompared({})).toEqual([]);
+  });
+  it('marks differences, including a detail only one product has', () => {
+    const rows = compareRows([item('asus-tuf-gaming-b550-plus'), item('msi-mag-z790-tomahawk-wifi')]);
+    expect(rows.find(({label}) => label === 'Form factor')).toEqual({label: 'Form factor', values: ['ATX', 'ATX'], isDifferent: false});
+    expect(rows.find(({label}) => label === 'Memory')).toEqual({label: 'Memory', values: ['DDR4', null], isDifferent: true});
   });
 });

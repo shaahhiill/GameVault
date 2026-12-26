@@ -4,7 +4,7 @@ import type {Product} from '@/data/products';
 import {descriptor} from '@/lib/catalogue';
 import {Picture} from '../ui/Picture';
 import {Price} from './Price';
-import {QuickAdd, QuickSave} from './ProductActions';
+import {QuickAdd, QuickCompare, QuickSave} from './ProductActions';
 import styles from './ProductCard.module.css';
 
 type Props = {product: Product; isPriority?: boolean; note?: string; className?: string};
@@ -27,6 +27,7 @@ export function ProductCard({product, isPriority, note, className}: Props) {
         {product.price !== null && <QuickAdd product={product} />}
       </footer>
       <HStack className={styles.save}>
+        <QuickCompare product={product} />
         <QuickSave product={product} />
       </HStack>
     </article>

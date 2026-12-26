@@ -31,6 +31,9 @@ export function withQuantity(cart: Cart, slug: string, quantity: number): Cart {
   return next;
 }
 
+/** Adds one of each, and leaves the quantity of anything already in the bag. */
+export const withAll = (cart: Cart, slugs: string[]): Cart => slugs.reduce((next, slug) => withQuantity(next, slug, Math.max(1, next[slug] ?? 0)), cart);
+
 export function cartLines(cart: Cart): CartLine[] {
   return Object.entries(cart).flatMap(([slug, quantity]) => {
     const product = bySlug.get(slug);

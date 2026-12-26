@@ -96,13 +96,24 @@
   z-index: 1;
 }
 
+.save > * {
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.save > :first-child:not(:last-child) {
+  margin-left: 0;
+}
+
 .price {
   font-weight: var(--font-weight-semibold);
 }
 
 .save {
   position: absolute;
-  inset: var(--spacing-2) var(--spacing-2) auto auto;
+  inset: var(--spacing-2) var(--spacing-2) auto;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

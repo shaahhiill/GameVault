@@ -7,6 +7,8 @@ The checkout is a demonstration. It takes no payment, sends nothing to a server 
 ## What it does
 
 - Lists 66 products, with search, filters, sorting and a page for each product
+- Checks whether PC parts fit together in the PC builder
+- Compares up to four consoles or parts side by side
 - Keeps the shopping bag and saved items on the visitor's device
 - Offers delivery or store pickup at checkout
 - Follows the device's light or dark setting, with a switch to choose one

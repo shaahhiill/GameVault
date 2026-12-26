@@ -25,7 +25,9 @@ Every page must work fully on a phone, from 320px wide.
 | --- | --- |
 | Catalogue | 66 products: 31 games, 5 consoles and 30 PC parts. Each has its own page |
 | Filters | Games by genre and platform, parts by type and brand, with sorting. Choices stay in the address, so a filtered list can be shared or reloaded |
-| Search | Covers every product. Understands short names such as "gta 5", "ps5" and "gpu" |
+| Search | Covers every product. Shows pictures and prices while typing, and works with the arrow keys. Understands short names such as "gta 5", "ps5" and "gpu" |
+| PC builder | One processor, motherboard, memory, graphics card and drive. Says which parts do not fit and why, shows the total, and adds the build to the bag. Kept on the device |
+| Compare | Two to four consoles, or PC parts of one kind, side by side. Marks what is the same and can show only the differences |
 | Bag | Available on every page. Up to 10 of each item. Kept on the visitor's device |
 | Saved items | A list kept on the device, with "Add all to bag" |
 | Checkout | Delivery, or pickup from either store. Errors say how to fix the problem. Clearly labelled as a demo |
@@ -40,6 +42,7 @@ Every page must work fully on a phone, from 320px wide.
 | --- | --- |
 | `/` | Home |
 | `/games/`, `/consoles/`, `/pc-parts/`, `/upcoming/` | Catalogue |
+| `/pc-builder/`, `/compare/` | PC builder, comparison |
 | `/product/<name>/` | One page per product |
 | `/search/`, `/saved/` | Search results, saved items |
 | `/checkout/`, `/checkout/confirmed/` | Checkout and demo confirmation |

@@ -70,6 +70,10 @@
   box-shadow: 0 0 0 1px var(--color-border);
 }
 
+.thumbnail[data-size='48'] {
+  width: 48px;
+}
+
 .thumbnail[data-photo] {
   background: var(--color-plinth);
 }

@@ -31,7 +31,7 @@ test('a category link from the home page opens the filtered list', async ({page}
 test('search finds products and handles no matches', async ({page}) => {
   await page.goto('/search/');
   await ready(page);
-  const field = page.getByRole('main').getByRole('searchbox');
+  const field = page.getByRole('main').getByRole('combobox', {name: 'Search products'});
   await field.fill('gta 5');
   await field.press('Enter');
   await expect(page.getByRole('main').getByText('2 results for “gta 5”', {exact: true})).toBeVisible();
@@ -41,6 +41,116 @@ test('search finds products and handles no matches', async ({page}) => {
   await field.press('Enter');
   await expect(page.getByRole('heading', {name: 'No matches'})).toBeVisible();
   await expect(page.locator('img[src="x"]')).toHaveCount(0);
+});
+
+test('matches appear while typing and work with the keyboard', async ({page}) => {
+  await page.goto('/search/');
+  await ready(page);
+  const field = page.getByRole('main').getByRole('combobox', {name: 'Search products'});
+  const options = page.getByRole('main').getByRole('option');
+  await field.pressSequentially('ryz');
+  await expect(options).toHaveText([/Ryzen 9 7950X.*Rs 115,000/, /Ryzen 7 7800X3D/, /Ryzen 5 7600/]);
+  await field.press('ArrowDown');
+  await field.press('ArrowDown');
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await field.press('Escape');
+  await expect(options).toHaveCount(0);
+  await expect(field).toHaveValue('ryz');
+  await field.press('ArrowDown');
+  await field.press('ArrowDown');
+  await field.press('Enter');
+  await expect(page).toHaveURL(/\/product\/amd-ryzen-9-7950x\/$/);
+});
+
+test('words typed before the scripts load are kept', async ({page}) => {
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  await page.route('**/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/search/', {waitUntil: 'commit'});
+  const field = page.getByRole('main').getByRole('combobox', {name: 'Search products'});
+  await field.fill('nvme');
+  release();
+  await expect(page.getByRole('option', {name: /Crucial P5 Plus/})).toBeVisible();
+  await expect(field).toHaveValue('nvme');
+});
+
+test('a match can be pressed, and a long list leads to all results', async ({page}) => {
+  await page.goto('/search/');
+  await ready(page);
+  const field = page.getByRole('main').getByRole('combobox', {name: 'Search products'});
+  await field.fill('nvme');
+  await page.getByRole('option', {name: /Crucial P5 Plus/}).click();
+  await expect(page).toHaveURL(/\/product\/crucial-p5-plus-1tb\/$/);
+  await page.goto('/search/');
+  await ready(page);
+  await field.fill('action');
+  await page.getByRole('option', {name: /^See all/}).click();
+  await expect(page).toHaveURL(/q=action/);
+  await expect(page.getByRole('option')).toHaveCount(0);
+});
+
+test('the PC builder stops parts that do not fit, then fills the bag', async ({page}) => {
+  await page.goto('/product/gigabyte-b650-aorus-elite-ax/');
+  await ready(page);
+  await page.getByRole('button', {name: 'Use in PC builder'}).click();
+  await expect(page).toHaveURL(/pc-builder/);
+  const main = page.getByRole('main');
+  const drawer = page.getByRole('dialog');
+  const add = main.getByRole('button', {name: 'Add build to bag'});
+
+  await main.getByRole('button', {name: 'Choose a processor'}).click();
+  await expect(drawer.getByRole('listitem').first()).toContainText('Ryzen 9 7950X');
+  await drawer.getByRole('button', {name: /i7-13700K.*Does not fit your motherboard/}).click();
+  await expect(main.getByText('The processor does not fit the motherboard')).toBeVisible();
+  await expect(main.getByRole('region', {name: 'Processor'}).getByText('Does not fit your motherboard')).toBeVisible();
+  await expect(add).toBeDisabled();
+
+  await main.getByRole('button', {name: 'Change processor'}).click();
+  await drawer.getByRole('button', {name: /Ryzen 5 7600/}).click();
+  await expect(main.getByText('The processor does not fit the motherboard')).toHaveCount(0);
+  for (const [place, part] of [['Choose memory', /Vengeance/], ['Choose a graphics card', /4060 Ti/], ['Choose storage', /NV2/]] as const) {
+    await main.getByRole('button', {name: place}).click();
+    await drawer.getByRole('button', {name: part}).click();
+    await expect(drawer).toBeHidden();
+  }
+  await expect(main.getByText('These five parts work together.')).toBeVisible();
+  await expect(main.getByText('Rs 446,000')).toBeVisible();
+  await page.reload();
+  await expect(main.getByText('Rs 446,000')).toBeVisible();
+  await add.click();
+  await expect(bag(page)).toHaveAccessibleName('Open bag, 5 items');
+});
+
+test('products can be compared, and only their differences shown', async ({page}) => {
+  await page.goto('/consoles/');
+  await ready(page);
+  await page.getByRole('button', {name: 'Compare Xbox Series X'}).click();
+  await page.getByRole('button', {name: 'Compare Xbox Series S'}).click();
+  await page.getByRole('main').getByRole('link', {name: 'View comparison (2)'}).click();
+  const table = page.getByRole('table');
+  await expect(table.getByRole('columnheader')).toHaveCount(2);
+  await expect(table.getByText('Frame rate, the same')).toBeVisible();
+  await page.getByRole('switch', {name: 'Only show differences'}).click({force: true});
+  await expect(table.getByText(/Frame rate/)).toHaveCount(0);
+  await expect(table.getByText('1440p')).toBeVisible();
+  await page.getByRole('combobox', {name: 'Add another'}).click();
+  await page.getByRole('option', {name: 'Nintendo Switch'}).click();
+  await expect(table.getByRole('columnheader')).toHaveCount(3);
+  await table.getByRole('button', {name: 'Remove Xbox Series X from comparison'}).click();
+  await expect(table.getByRole('columnheader')).toHaveCount(2);
+
+  // Another kind of product starts again, and that can be undone.
+  await page.goto('/product/nvidia-geforce-rtx-4090/');
+  await ready(page);
+  await page.getByRole('button', {name: 'Compare', exact: true}).click();
+  await page.getByRole('button', {name: 'Undo'}).click();
+  await page.goto('/compare/');
+  await expect(table.getByRole('columnheader')).toHaveCount(2);
+  await page.getByRole('button', {name: 'Clear all'}).click();
+  await expect(page.getByRole('heading', {name: 'Nothing to compare yet'})).toBeVisible();
 });
 
 test('saved items can all be added to the bag', async ({page}) => {
@@ -106,6 +216,7 @@ for (const device of ['light', 'dark'] as const) {
     await expect(body).toHaveCSS('background-color', colours[other]);
     await page.goto('/games/');
     await expect(body).toHaveCSS('background-color', colours[other]);
+    await ready(page);
     await page.getByRole('radio', {name: 'Device'}).click({force: true});
     await expect(body).toHaveCSS('background-color', colours[device]);
   });

@@ -67,6 +67,7 @@ export function Parts() {
       <header>
         <h2>Build or upgrade a PC</h2>
         <p className={styles.partsLede}>{parts.length} parts from {new Set(parts.map((part) => part.brand)).size} makers.</p>
+        <Button label="Open the PC builder" href="/pc-builder/" />
       </header>
       <ul>
         {partTypes.map((type) => {

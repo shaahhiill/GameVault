@@ -5,7 +5,7 @@ import {EmptyState} from '@astryxdesign/core/EmptyState';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Heart, ShoppingBag} from 'lucide-react';
 import {bySlug} from '@/lib/catalogue';
-import {cartStore, savedStore, withQuantity} from '@/lib/cart';
+import {cartStore, savedStore, withAll} from '@/lib/cart';
 import {plural} from '@/lib/format';
 import {useBagDrawer} from '../cart/BagDrawer';
 import {useIsReady, useStore} from '@/lib/useStore';
@@ -43,7 +43,7 @@ export function SavedItems() {
             variant="primary"
             icon={<ShoppingBag size={20} aria-hidden />}
             onClick={() => {
-              cartStore.set(buyable.reduce((cart, {slug}) => withQuantity(cart, slug, Math.max(1, cart[slug] ?? 0)), cartStore.get()));
+              cartStore.set(withAll(cartStore.get(), buyable.map(({slug}) => slug)));
               openBag();
             }}
           />

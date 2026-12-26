@@ -2,3 +2,8 @@
   fill: var(--color-accent);
   stroke: var(--color-text-accent);
 }
+
+.compared {
+  stroke: var(--color-text-accent);
+  stroke-width: 2.75;
+}

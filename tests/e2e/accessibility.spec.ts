@@ -31,6 +31,27 @@ test('open drawers pass axe', async ({page}) => {
   }
 });
 
+test('open search matches and the part list pass axe', async ({page}) => {
+  await page.addInitScript(seed);
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.setViewportSize({width: 390, height: 844});
+  const check = async () => {
+    const {violations} = await new AxeBuilder({page}).analyze();
+    expect(violations.map(({id, nodes}) => `${id}: ${nodes[0]?.html.slice(0, 160)}`)).toEqual([]);
+  };
+  await page.goto('/search/');
+  await page.waitForLoadState('networkidle');
+  const field = page.getByRole('main').getByRole('combobox', {name: 'Search products'});
+  await field.fill('gta');
+  await field.press('ArrowDown');
+  await check();
+  await page.goto('/pc-builder/');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', {name: 'Change processor'}).click();
+  await page.waitForTimeout(600);
+  await check();
+});
+
 test('an order can be placed with the keyboard alone', async ({page, browserName}) => {
   test.skip(browserName === 'webkit', 'Safari moves between links with Option+Tab');
   await page.goto('/product/playstation-5/');
