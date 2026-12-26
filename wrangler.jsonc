@@ -3,6 +3,8 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "gamevault",
   "compatibility_date": "2026-12-01",
+  // Lets Cloudflare build a preview of each pull request. It can stay empty.
+  "previews": {},
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
