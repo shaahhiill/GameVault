@@ -1,0 +1,22 @@
+/* The icon is chosen by CSS, so it is right on the first paint. */
+.sun {
+  display: none;
+}
+
+:global(html[data-mode='dark']) .sun {
+  display: block;
+}
+
+:global(html[data-mode='dark']) .moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-mode='light'])) .sun {
+    display: block;
+  }
+
+  :global(html:not([data-mode='light'])) .moon {
+    display: none;
+  }
+}

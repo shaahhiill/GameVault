@@ -1,0 +1,172 @@
+.hero {
+  overflow: clip;
+}
+
+.layout {
+  display: grid;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-8) 0;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-display);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.lede {
+  max-width: 32ch;
+  margin-top: var(--spacing-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-title);
+  line-height: 1.4;
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-6);
+}
+
+.showcase {
+  --shield-width: min(62vw, 20rem);
+
+  display: grid;
+  gap: var(--spacing-5);
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  height: calc(var(--shield-width) * 1.328);
+}
+
+.shield {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--shield-width);
+  height: 100%;
+  margin-left: calc(var(--shield-width) / -2);
+  transition:
+    transform 420ms var(--ease-out),
+    opacity 260ms ease;
+}
+
+.shield[data-offset='0'] {
+  z-index: 3;
+}
+
+.shield[data-offset='1'],
+.shield[data-offset='-1'] {
+  z-index: 2;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.shield[data-offset='1'] {
+  transform: translateX(66%) scale(0.76);
+}
+
+.shield[data-offset='-1'] {
+  transform: translateX(-66%) scale(0.76);
+}
+
+.shield[data-offset='2'],
+.shield[data-offset='-2'] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shield[data-offset='2'] {
+  transform: translateX(105%) scale(0.56);
+}
+
+.shield[data-offset='-2'] {
+  transform: translateX(-105%) scale(0.56);
+}
+
+/* The logo's frame, its gap and the window are three sizes of one shape. */
+.shield::before,
+.shield::after,
+.art {
+  position: absolute;
+  mask: url('/shield.svg') center / 100% 100% no-repeat;
+}
+
+.shield::before,
+.shield::after {
+  content: '';
+}
+
+.shield::before {
+  inset: 0;
+  background: var(--color-text-primary);
+}
+
+.shield::after {
+  inset: 2.2% 3%;
+  background: var(--color-background-body);
+}
+
+.art {
+  z-index: 1;
+  inset: 3.8% 5%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.controls {
+  justify-content: center;
+  gap: var(--spacing-3);
+}
+
+.caption {
+  align-items: center;
+  width: 13rem;
+  min-width: 0;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.caption strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .view {
+    display: flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--spacing-10);
+    min-height: min(calc(100dvh - var(--header-height)), 47rem);
+    padding-block: var(--spacing-8);
+  }
+
+  .showcase {
+    /* 26vw keeps the side shields clear of the headline. */
+    --shield-width: min(23.5rem, 26vw, calc((100dvh - 15rem) * 0.753));
+  }
+}

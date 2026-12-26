@@ -1,0 +1,120 @@
+.product {
+  display: grid;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-6);
+}
+
+.media {
+  overflow: hidden;
+  justify-self: center;
+  width: min(75vw, 22rem);
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-page);
+  background: var(--color-background-muted);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.product:not([data-category='game']) .media {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--color-plinth);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  min-width: 0;
+}
+
+.summary {
+  max-width: 48ch;
+  margin-top: var(--spacing-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.price {
+  margin-top: var(--spacing-6);
+  font-size: var(--text-section);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-6);
+}
+
+.facts {
+  margin-top: var(--spacing-10);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-3);
+  border-top: 1px solid var(--color-border-emphasized);
+}
+
+.facts > div:last-child {
+  border-bottom: 1px solid var(--color-border-emphasized);
+}
+
+.facts dt {
+  color: var(--color-text-secondary);
+}
+
+.art {
+  margin-top: var(--section-gap);
+}
+
+.artImage {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-page);
+}
+
+.related {
+  display: grid;
+  gap: var(--spacing-8);
+  margin-top: var(--section-gap);
+}
+
+@media (min-width: 48rem) {
+  .product {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: var(--spacing-10);
+  }
+
+  .media {
+    width: min(100%, 24rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .product {
+    gap: calc(var(--spacing-10) * 2);
+  }
+}
+
+/* Only full rows: 4 items in 2 columns, 3 in 3, 5 in 5. */
+@media (max-width: 39.99rem) {
+  .related li:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .related li:nth-child(n + 4) {
+    display: none;
+  }
+}

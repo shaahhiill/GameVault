@@ -1,0 +1,175 @@
+/* Hallmark · custom direction · brand kept: orange accent, the logo's shield · job: buy · nav: wordmark, sections, search and bag · footer: sections, stores, theme · signature: game artwork seen through the logo's shield · surface: absolute */
+/* Hallmark · waive 7b · product photos are cut out on pure white · any tint would show each photo's edge */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a shop first; the shield is the only bold element and everything around it stays plain */
+/* Shown until Schibsted Grotesk loads. Sized to match it, so no line moves. */
+@font-face {
+  font-family: 'Schibsted Fallback';
+  font-weight: 100 500;
+  src: local('Arial'), local('Roboto');
+  size-adjust: 103.3%;
+  ascent-override: 94.9%;
+  descent-override: 25.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Schibsted Fallback';
+  font-weight: 501 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 99.1%;
+  ascent-override: 98.9%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --container: 75rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-height: 4.5rem;
+  --section-gap: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+
+  --text-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
+  --text-page: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
+  --text-section: clamp(1.875rem, 1.5rem + 1.5vw, 2.625rem);
+  --text-title: 1.25rem;
+
+  /* Product photos have white backgrounds, so their tile is white in both themes. */
+  --color-plinth: #fff;
+  --color-plinth-ink: #15171a;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  color-scheme: light dark;
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header-height) + var(--spacing-4));
+  text-size-adjust: 100%;
+}
+
+/* A saved choice wins over the device setting. !important, because Astryx sets
+   color-scheme on its own wrapper only after the app has loaded. */
+html[data-mode='light'],
+html[data-mode='light'] [data-astryx-theme] {
+  color-scheme: light !important;
+}
+
+html[data-mode='dark'],
+html[data-mode='dark'] [data-astryx-theme] {
+  color-scheme: dark !important;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer site {
+  h1,
+  h2,
+  h3 {
+    min-width: 0;
+    color: inherit;
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-semibold);
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-page);
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+  }
+
+  h2 {
+    font-size: var(--text-section);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  h3 {
+    font-size: var(--text-title);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    color: inherit;
+    text-wrap: pretty;
+  }
+
+  ul,
+  ol,
+  dl,
+  dd,
+  figure,
+  blockquote {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  picture {
+    display: contents;
+  }
+
+  source {
+    display: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-outline-color);
+    outline-offset: 2px;
+  }
+}
+
+/* The one page frame: capped, centred, with the same gutters on every page. */
+.container {
+  box-sizing: content-box;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+
+.page {
+  min-height: 60dvh;
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) var(--section-gap);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

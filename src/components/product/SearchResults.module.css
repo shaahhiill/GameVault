@@ -1,0 +1,19 @@
+.form {
+  max-width: 40rem;
+}
+
+.heading {
+  margin-block: calc(var(--spacing-8) * 2) var(--spacing-8);
+}
+
+.status {
+  margin-block: var(--spacing-6);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.figure {
+  width: 240px;
+  height: 180px;
+  margin-inline: auto;
+}

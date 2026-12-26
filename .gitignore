@@ -1,0 +1,20 @@
+node_modules/
+.next/
+.wrangler/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Editor and AI tool files stay on this computer
+.vscode/
+.agents/
+.claude/
+AGENTS.md
+GEMINI.md
+skills-lock.json
+.playwright-mcp/
+.hallmark/
+test-results/
+playwright-report/
+.env*
+.DS_Store

@@ -1,0 +1,15 @@
+.link {
+  position: fixed;
+  z-index: 20;
+  top: var(--spacing-3);
+  left: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius-element);
+  background: var(--color-background-inverted);
+  color: var(--color-background-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link:not(:focus) {
+  transform: translateY(-200%);
+}

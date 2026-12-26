@@ -1,0 +1,791 @@
+{
+ "art/call-of-duty-black-ops-6": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/cyberpunk-2077": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/forza-horizon-5": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/gran-turismo-7": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/grand-theft-auto-v": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/nba-2k25": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/red-dead-redemption-2": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/spider-man-2": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/uncharted-legacy-of-thieves": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/watch-dogs-2": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "art/zelda-breath-of-the-wild": {
+  "width": 1920,
+  "height": 1080,
+  "sizes": [
+   640,
+   1200,
+   1920
+  ],
+  "fallback": 1200
+ },
+ "covers/assassins-creed-shadows": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/atomfall": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/black-myth-wukong": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/bloodlines-2": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/call-of-duty-modern-warfare": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/cyberpunk-2077": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/death-stranding-2": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/doom-the-dark-ages": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/elden-ring": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/far-cry-6": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/gears-5": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/gran-turismo-7": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/grand-theft-auto-v": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/grand-theft-auto-vi": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/hell-is-us": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/intergalactic": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/lost-soul-aside": {
+  "width": 750,
+  "height": 1000,
+  "sizes": [
+   210,
+   420,
+   750
+  ],
+  "fallback": 420
+ },
+ "covers/minecraft": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/nba-2k24": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/nba-2k25": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/need-for-speed-heat": {
+  "width": 420,
+  "height": 560,
+  "sizes": [
+   210,
+   420
+  ],
+  "fallback": 420
+ },
+ "covers/pubg": {
+  "width": 750,
+  "height": 1000,
+  "sizes": [
+   210,
+   420,
+   750
+  ],
+  "fallback": 420
+ },
+ "covers/red-dead-redemption-2": {
+  "width": 750,
+  "height": 1000,
+  "sizes": [
+   210,
+   420,
+   750
+  ],
+  "fallback": 420
+ },
+ "covers/spider-man-2": {
+  "width": 750,
+  "height": 1000,
+  "sizes": [
+   210,
+   420,
+   750
+  ],
+  "fallback": 420
+ },
+ "covers/titanfall-2": {
+  "width": 750,
+  "height": 1000,
+  "sizes": [
+   210,
+   420,
+   750
+  ],
+  "fallback": 420
+ },
+ "covers/watch-dogs-2": {
+  "width": 750,
+  "height": 1000,
+  "sizes": [
+   210,
+   420,
+   750
+  ],
+  "fallback": 420
+ },
+ "covers/witcher-3": {
+  "width": 750,
+  "height": 1000,
+  "sizes": [
+   210,
+   420,
+   750
+  ],
+  "fallback": 420
+ },
+ "hardware/adata-xpg-gammix-s70-blade-1tb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/amd-radeon-rx-7900-xt": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/amd-ryzen-5-7600": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/amd-ryzen-7-7800x3d": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/amd-ryzen-9-7950x": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/asrock-b760-pro-rs": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/asus-rog-crosshair-x670e-hero": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/asus-tuf-gaming-b550-plus": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/corsair-vengeance-32gb-ddr5": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/crucial-p5-plus-1tb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/gigabyte-b650-aorus-elite-ax": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/gskill-trident-z5-rgb-32gb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/intel-arc-a770-16gb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/intel-core-i5-13400f": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/intel-core-i7-13700k": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/intel-core-i9-13900k": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/kingston-fury-beast-16gb-ddr4": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/kingston-nv2-1tb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/msi-a520m-a-pro": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/msi-mag-z790-tomahawk-wifi": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/nintendo-switch": {
+  "width": 750,
+  "height": 750,
+  "sizes": [
+   260,
+   520,
+   750
+  ],
+  "fallback": 520
+ },
+ "hardware/nvidia-geforce-rtx-4060-ti": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/nvidia-geforce-rtx-4070-super": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/nvidia-geforce-rtx-4080": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/nvidia-geforce-rtx-4090": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/playstation-5": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/playstation-5-pro": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/sabrent-rocket-4-plus-2tb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/samsung-990-pro-1tb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/seagate-barracuda-2tb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/teamgroup-t-force-delta-16gb-ddr4": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/toshiba-p300-2tb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/wd-blue-1tb": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/xbox-series-s": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "hardware/xbox-series-x": {
+  "width": 1000,
+  "height": 1000,
+  "sizes": [
+   260,
+   520,
+   1000
+  ],
+  "fallback": 520
+ },
+ "portrait/call-of-duty-black-ops-6": {
+  "width": 810,
+  "height": 1080,
+  "sizes": [
+   260,
+   420,
+   810
+  ],
+  "fallback": 420
+ },
+ "portrait/cyberpunk-2077": {
+  "width": 810,
+  "height": 1080,
+  "sizes": [
+   260,
+   420,
+   810
+  ],
+  "fallback": 420
+ },
+ "portrait/forza-horizon-5": {
+  "width": 810,
+  "height": 1080,
+  "sizes": [
+   260,
+   420,
+   810
+  ],
+  "fallback": 420
+ },
+ "portrait/spider-man-2": {
+  "width": 810,
+  "height": 1080,
+  "sizes": [
+   260,
+   420,
+   810
+  ],
+  "fallback": 420
+ },
+ "portrait/uncharted-legacy-of-thieves": {
+  "width": 810,
+  "height": 1080,
+  "sizes": [
+   260,
+   420,
+   810
+  ],
+  "fallback": 420
+ },
+ "portrait/zelda-breath-of-the-wild": {
+  "width": 810,
+  "height": 1080,
+  "sizes": [
+   260,
+   420,
+   810
+  ],
+  "fallback": 420
+ },
+ "stores/gamevault-horizon": {
+  "width": 521,
+  "height": 400,
+  "sizes": [
+   520,
+   521
+  ],
+  "fallback": 521
+ },
+ "stores/gamevault-summit": {
+  "width": 1920,
+  "height": 1440,
+  "sizes": [
+   520,
+   1040,
+   1600
+  ],
+  "fallback": 1040
+ }
+}

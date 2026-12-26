@@ -1,0 +1,4 @@
+.saved {
+  fill: var(--color-accent);
+  stroke: var(--color-text-accent);
+}

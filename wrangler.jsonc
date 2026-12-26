@@ -1,0 +1,10 @@
+{
+  // Cloudflare settings. `name` becomes the first part of the workers.dev address.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "gamevault",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
