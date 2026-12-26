@@ -51,20 +51,23 @@ export function AddToBag({product}: {product: Product}) {
 }
 
 function useSaved(product: Product) {
-  const saved = useStore(savedStore);
-  const isSaved = saved.includes(product.slug);
-  const toggle = () => savedStore.set(isSaved ? saved.filter((slug) => slug !== product.slug) : [...saved, product.slug]);
+  const isSaved = useStore(savedStore).includes(product.slug);
+  // Read at the press. For a moment after the page loads, useStore still returns an empty list.
+  const toggle = () => {
+    const saved = savedStore.get();
+    savedStore.set(saved.includes(product.slug) ? saved.filter((slug) => slug !== product.slug) : [...saved, product.slug]);
+  };
   return {isSaved, toggle};
 }
 
 function useCompared(product: Product) {
-  const slugs = useStore(compareStore);
+  const isCompared = useStore(compareStore).includes(product.slug);
   const toast = useToast();
   const router = useRouter();
-  const isCompared = slugs.includes(product.slug);
 
   const toggle = () => {
-    if (isCompared) return compareStore.set(slugs.filter((slug) => slug !== product.slug));
+    const slugs = compareStore.get(); // At the press, as in useSaved.
+    if (slugs.includes(product.slug)) return compareStore.set(slugs.filter((slug) => slug !== product.slug));
     const next = addCompared(slugs, product);
     compareStore.set(next.slugs);
     const body = {
