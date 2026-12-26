@@ -1,14 +1,13 @@
 import type {Metadata} from 'next';
 import {BreadcrumbItem, Breadcrumbs} from '@astryxdesign/core/Breadcrumbs';
 import {notFound} from 'next/navigation';
-import {AddToBag, SaveButton} from '@/components/product/ProductActions';
+import {AddToBag, AddToBuild, CompareButton, SaveButton} from '@/components/product/ProductActions';
 import {Price} from '@/components/product/Price';
 import {ProductGrid} from '@/components/product/ProductCard';
 import {imageUrl, Picture} from '@/components/ui/Picture';
 import {products, type Product} from '@/data/products';
 import {site} from '@/data/site';
-import {bySlug, relatedTo, section} from '@/lib/catalogue';
-import {formatDate} from '@/lib/format';
+import {bySlug, facts, relatedTo, section} from '@/lib/catalogue';
 import {pageMetadata} from '@/lib/metadata';
 import styles from './page.module.css';
 
@@ -20,21 +19,6 @@ export const generateStaticParams = () => products.map(({slug}) => ({slug}));
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const product = bySlug.get((await params).slug);
   return product ? pageMetadata(product.name, product.summary, `/product/${product.slug}/`) : {};
-}
-
-function facts(product: Product): [string, string][] {
-  switch (product.category) {
-    case 'game':
-      return [
-        ['Platforms', product.platforms.join(', ')],
-        ['Genre', product.genres.join(', ')],
-        ['Released', product.released ? formatDate(product.released) : 'Date to be announced'],
-      ];
-    case 'console':
-      return [['Brand', product.brand]];
-    case 'part':
-      return [['Brand', product.brand], ...product.specs];
-  }
 }
 
 const structuredData = (product: Product) => ({
@@ -74,6 +58,8 @@ export default async function ProductPage({params}: Props) {
           <footer className={styles.actions}>
             {product.price !== null && <AddToBag product={product} />}
             <SaveButton product={product} />
+            <CompareButton product={product} />
+            <AddToBuild product={product} />
           </footer>
           <dl className={styles.facts}>
             {facts(product).map(([label, value]) => (

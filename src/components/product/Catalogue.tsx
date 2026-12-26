@@ -12,6 +12,7 @@ import {games, partBrands, parts, sorts, sortProducts} from '@/lib/catalogue';
 import {applySelection, readSelection, type FilterGroup} from '@/lib/filters';
 import {plural} from '@/lib/format';
 import {AddressQuery} from '../ui/AddressQuery';
+import {CompareLink} from './ProductActions';
 import {ProductGrid} from './ProductCard';
 import styles from './Catalogue.module.css';
 
@@ -76,7 +77,10 @@ function Catalogue<T extends Product>({items, groups, noun}: Props<T>) {
       </section>
       <HStack className={styles.status} vAlign="center">
         <p role="status">{plural(shown.length, noun)}</p>
-        {isFiltered && <Button label="Clear filters" variant="ghost" onClick={clear} />}
+        <HStack>
+          {isFiltered && <Button label="Clear filters" variant="ghost" onClick={clear} />}
+          {noun === 'part' && <CompareLink />}
+        </HStack>
       </HStack>
       {shown.length > 0 ? (
         <>

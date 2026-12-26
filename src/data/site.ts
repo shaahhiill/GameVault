@@ -13,6 +13,7 @@ export const navigation = [
   {label: 'Games', href: '/games/'},
   {label: 'Consoles', href: '/consoles/'},
   {label: 'PC parts', href: '/pc-parts/'},
+  {label: 'PC builder', href: '/pc-builder/'},
   {label: 'Upcoming', href: '/upcoming/'},
   {label: 'Stores', href: '/stores/'},
   {label: 'Help', href: '/help/'},

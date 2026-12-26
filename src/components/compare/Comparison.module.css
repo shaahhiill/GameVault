@@ -1,0 +1,115 @@
+.bar {
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-8);
+}
+
+.options {
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  min-height: var(--size-element-md);
+}
+
+/* Three or four products are wider than a phone, so the table scrolls inside the page. */
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table[data-count='1'] {
+  max-width: 20rem;
+}
+
+.table[data-count='3'] {
+  min-width: 27rem;
+}
+
+.table[data-count='4'] {
+  min-width: 36rem;
+}
+
+.table th,
+.table td {
+  padding: 0 var(--spacing-3) 0 0;
+  font-weight: inherit;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.table thead th {
+  height: 1px;
+  padding-bottom: var(--spacing-6);
+}
+
+.media {
+  overflow: hidden;
+  aspect-ratio: 1;
+  max-width: 17.5rem;
+  margin-bottom: var(--spacing-3);
+  border-radius: var(--radius-container);
+  background: var(--color-plinth);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.media[data-full-bleed] .image {
+  object-fit: cover;
+}
+
+.name {
+  display: block;
+  margin-bottom: var(--spacing-1);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.actions {
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+}
+
+.table tbody {
+  border-top: 1px solid var(--color-border-emphasized);
+  color: var(--color-text-secondary);
+}
+
+.table tbody[data-different] td {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Stays in view while the columns scroll under it. */
+.label {
+  position: sticky;
+  left: 0;
+  width: fit-content;
+  padding-top: var(--spacing-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.table tbody td {
+  padding-block: var(--spacing-1) var(--spacing-4);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .name:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

@@ -6,6 +6,8 @@ What is done and what is left. Tick items off as you go. Last updated 26 Decembe
 
 - [ ] Review the 18 prices marked `estimate` in `src/data/products.ts`. 11 had no local listing to compare with
 - [ ] Check game release dates against the publishers, especially Grand Theft Auto VI, listed as released on 19 November 2026
+- [ ] Say whether the MSI MAG Z790 Tomahawk WiFi you stock takes DDR4 or DDR5, in `src/data/products.ts`. The PC builder tells people to ask until then
+- [ ] Check which console editions you stock. The details list every edition the makers sell
 - [ ] Confirm the weekday hours at Horton Place. "10 a.m. to 12 p.m." means it closes at noon
 - [ ] Confirm the maps. They point to Liberty Plaza and Unity Plaza, while the addresses say Union Place and Horton Place
 - [ ] Confirm the phone number and email in `src/data/site.ts`
@@ -37,6 +39,7 @@ What is done and what is left. Tick items off as you go. Last updated 26 Decembe
 - [x] Search, filters, sorting, bag, saved items and demo checkout
 - [x] A page for every product
 - [x] Redirects from the old addresses, and security headers
-- [x] Tests: 17 for shop rules, 123 in browsers
+- [x] PC builder, product comparison and matches while typing
+- [x] Tests: 25 for shop rules, 152 in browsers
 - [x] Remove the old site and unused files
 - [x] Project documents

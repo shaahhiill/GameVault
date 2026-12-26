@@ -10,6 +10,8 @@ Decisions and lessons worth remembering, so nobody has to work them out again. A
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 26 Dec 2026 | The search field has its own list of matches | Astryx's Typeahead always picks the first match on Enter, which would stop people searching for what they typed |
+| 26 Dec 2026 | Compare one kind of product at a time | Different kinds share almost no details. Games have too few to be worth comparing |
 | 26 Dec 2026 | Host on Cloudflare only | Vercel's free plan is for non-commercial use, and one host is simpler to look after |
 | 26 Dec 2026 | Keep the git history as it is | Rewriting it to save about 24 MB was not worth the risk. The old site stays recoverable |
 | 26 Dec 2026 | Keep AI tool files out of git | They are not part of the website |

@@ -32,23 +32,25 @@ npm run build   ->  out/  ->  Cloudflare
 | Path | Contents | May import from |
 | --- | --- | --- |
 | `src/app` | One folder per page, global styles | Everything below |
-| `src/components` | `layout`, `home`, `product`, `cart`, `checkout`, `ui` | `lib`, `data`, `theme` |
+| `src/components` | `layout`, `home`, `product`, `builder`, `compare`, `cart`, `checkout`, `ui` | `lib`, `data`, `theme` |
 | `src/lib` | Shop rules and saved data | `data` |
 | `src/data` | Products, stores, questions, testimonials, site details | Nothing |
 | `src/theme` | `gamevault.ts` and the files built from it | Nothing |
 
 ## Saved data
 
-Four items live in the visitor's browser (`localStorage`). Nothing leaves the device.
+Six items live in the visitor's browser (`localStorage`). Nothing leaves the device.
 
 | Key | Holds |
 | --- | --- |
 | `gamevault:bag` | Product name and quantity. Never the price |
 | `gamevault:saved` | Saved product names |
+| `gamevault:build` | The PC builder: one part name for each place |
+| `gamevault:compare` | Up to four product names |
 | `gamevault:last-order` | The demo confirmation. Leaves out email and phone |
 | `gamevault:theme` | `system`, `light` or `dark` |
 
-All four use `createStore` in `src/lib/storage.ts`. It checks every value it reads, because saved data can be old or edited. Open tabs stay in step with each other.
+All six use `createStore` in `src/lib/storage.ts`. It checks every value it reads, because saved data can be old or edited. Open tabs stay in step with each other.
 
 Prices always come from `src/data/products.ts`, so a changed price reaches every bag, and nobody can edit the price in theirs.
 
@@ -56,6 +58,8 @@ Prices always come from `src/data/products.ts`, so a changed price reaches every
 
 - **Static HTML first:** pages arrive with their content, then React adds the bag, filters and theme. `useIsReady` stops an empty bag from flashing up before saved data is read.
 - **Filters and search:** the address holds the state (`?genre=Racing`). Next.js drops the static HTML of any component that reads the address, so only the empty `AddressQuery` component does.
+- **PC builder:** `buildIssues` in `src/lib/builder.ts` holds every rule about what fits. It reads `Socket`, `Memory`, `Type` and `Built-in graphics` from the specifications in `products.ts`, so new parts need those filled in. A unit test checks for them.
+- **Compare:** rows come from the same `facts` list as the product page, so a new specification appears in both.
 - **Theme:** a short script in the page head applies a saved choice before the first paint, so there is no flash.
 - **Style order:** `src/app/layers.css` sets it as reset, site, Astryx, then theme.
 - **Pictures:** each master becomes AVIF files in up to three sizes, plus one WebP for older browsers.

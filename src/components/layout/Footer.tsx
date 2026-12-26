@@ -14,7 +14,7 @@ export function Footer() {
         </address>
         <nav aria-label="Footer">
           <ul className={styles.links}>
-            {[...navigation, {label: 'Saved items', href: '/saved/'}, {label: 'Search', href: '/search/'}, ...site.social].map(({label, href}) => (
+            {[...navigation, {label: 'Compare', href: '/compare/'}, {label: 'Saved items', href: '/saved/'}, {label: 'Search', href: '/search/'}, ...site.social].map(({label, href}) => (
               <li key={href}>
                 <Link href={href}>{label}</Link>
               </li>

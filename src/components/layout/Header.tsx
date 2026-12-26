@@ -25,8 +25,8 @@ export function Header() {
   const count = cartCount(useStore(cartStore));
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const links = (className: string | undefined) =>
-    navigation.map(({label, href}) => (
+  const links = (className: string | undefined, pages = navigation) =>
+    pages.map(({label, href}) => (
       <li key={href}>
         <Link className={className} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setIsMenuOpen(false)}>
           {label}
@@ -71,12 +71,7 @@ export function Header() {
             <LayoutContent>
               <nav aria-label="Menu">
                 <ul>
-                  {links(styles.menuLink)}
-                  <li>
-                    <Link className={styles.menuLink} href="/saved/" aria-current={pathname === '/saved/' ? 'page' : undefined} onClick={() => setIsMenuOpen(false)}>
-                      Saved items
-                    </Link>
-                  </li>
+                  {links(styles.menuLink, [...navigation, {label: 'Compare', href: '/compare/'}, {label: 'Saved items', href: '/saved/'}])}
                 </ul>
               </nav>
             </LayoutContent>

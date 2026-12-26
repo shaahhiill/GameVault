@@ -151,6 +151,16 @@ body {
   padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) var(--section-gap);
 }
 
+.end {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-4);
+}
+
+.end:empty {
+  display: none;
+}
+
 .muted {
   color: var(--color-text-secondary);
 }

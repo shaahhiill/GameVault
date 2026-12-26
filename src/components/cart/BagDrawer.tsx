@@ -96,10 +96,10 @@ function Line({line: {product, quantity, total}, onNavigate}: {line: CartLine; o
   );
 }
 
-export function BagThumbnail({image, isPhoto}: {image: string; isPhoto: boolean}) {
+export function BagThumbnail({image, isPhoto, size = 72}: {image: string; isPhoto: boolean; size?: 48 | 72}) {
   return (
-    <figure className={styles.thumbnail} data-photo={isPhoto || undefined}>
-      <Picture className={styles.thumbnailImage} image={image} alt="" sizes="72px" />
+    <figure className={styles.thumbnail} data-size={size} data-photo={isPhoto || undefined}>
+      <Picture className={styles.thumbnailImage} image={image} alt="" sizes={`${size}px`} />
     </figure>
   );
 }

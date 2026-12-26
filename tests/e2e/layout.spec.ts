@@ -52,12 +52,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
               const isHidden = style.clipPath !== 'none' || box.width <= 1;
               // Text must stay on the page and inside its own box.
               if (text && !isHidden && !element.closest('[aria-hidden=true]')) {
-                if (box.left < -1 || box.right > root.clientWidth + 1) found.push(`${at}: "${text.slice(0, 40)}" leaves the page`);
+                // A wide comparison scrolls inside its own box.
+                if (!element.closest('[data-scrolls]') && (box.left < -1 || box.right > root.clientWidth + 1)) found.push(`${at}: "${text.slice(0, 40)}" leaves the page`);
                 if (element.scrollWidth > element.clientWidth + 1 && style.overflowX !== 'visible' && element.clientWidth > 0) found.push(`${at}: "${text.slice(0, 40)}" is cut off`);
                 if (parseFloat(style.fontSize) < 12) found.push(`${at}: "${text.slice(0, 40)}" is ${style.fontSize}`);
               }
               // Inside a field or segmented control, the whole control takes the press.
-              const target = (element.closest('.astryx-selector, .astryx-multi-selector, .astryx-segmented-control') ?? element).getBoundingClientRect();
+              const target = (element.closest('.astryx-text-input, .astryx-selector, .astryx-multi-selector, .astryx-segmented-control') ?? element).getBoundingClientRect();
               if (element.matches('header button, header a') && (box.left < -1 || box.right > root.clientWidth + 1)) found.push(`${at}: "${element.getAttribute('aria-label') ?? element.textContent}" leaves the page`);
               if (element.matches('button, a[class*=astryx-button], [role=combobox]') && Math.min(target.height, target.width) < 43.5) found.push(`${at}: "${element.getAttribute('aria-label') ?? element.textContent}" is only ${box.width.toFixed()}x${box.height.toFixed()}`);
             }

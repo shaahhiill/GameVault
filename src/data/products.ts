@@ -41,9 +41,11 @@ export type Game = Base & {
   art?: string;
 };
 
-export type Console = Base & {category: 'console'; brand: 'Xbox' | 'PlayStation' | 'Nintendo'};
+type Specs = [label: string, value: string][];
 
-export type Part = Base & {category: 'part'; type: PartType; brand: string; specs: [label: string, value: string][]};
+export type Console = Base & {category: 'console'; brand: 'Xbox' | 'PlayStation' | 'Nintendo'; specs: Specs};
+
+export type Part = Base & {category: 'part'; type: PartType; brand: string; specs: Specs};
 
 export type Product = Game | Console | Part;
 
@@ -86,17 +88,26 @@ const games: Omit<Game, 'category'>[] = [
   {slug: 'intergalactic', name: 'Intergalactic: The Heretic Prophet', price: null, released: null, genres: ['Action', 'Adventure'], platforms: [PS5], image: 'covers/intergalactic', summary: 'Naughty Dog’s new world. Bounty hunter Jordan A. Mun is stranded on the planet Sempiria.'},
 ];
 
+/** From xbox.com, playstation.com and nintendo.com, December 2026. Storage lists every edition the maker sells. */
+const consoleSpecs = (resolution: string, frameRate: string | null, storage: string, media: string, portable: string): Specs => [
+  ['Highest resolution', resolution],
+  ...(frameRate ? ([['Frame rate', frameRate]] as Specs) : []),
+  ['Storage, by edition', storage],
+  ['Games come on', media],
+  ['Play away from a TV', portable],
+];
+
 const consoles: Omit<Console, 'category'>[] = [
-  {slug: 'xbox-series-x', name: 'Xbox Series X', brand: 'Xbox', price: 180500, image: 'hardware/xbox-series-x', summary: 'The fastest, most powerful Xbox ever.'},
-  {slug: 'xbox-series-s', name: 'Xbox Series S', brand: 'Xbox', price: 118000, image: 'hardware/xbox-series-s', summary: 'The best value in gaming.'},
-  {slug: 'playstation-5-pro', name: 'PlayStation 5 Pro', brand: 'PlayStation', price: 180000, image: 'hardware/playstation-5-pro', summary: 'The pinnacle of PlayStation performance.'},
-  {slug: 'playstation-5', name: 'PlayStation 5', brand: 'PlayStation', price: 160000, image: 'hardware/playstation-5', summary: 'The ultimate balance of power and performance.'},
-  {slug: 'nintendo-switch', name: 'Nintendo Switch', brand: 'Nintendo', price: 84900, image: 'hardware/nintendo-switch', summary: 'Gaming without limits, anywhere you go.'},
+  {slug: 'xbox-series-x', name: 'Xbox Series X', brand: 'Xbox', price: 180500, image: 'hardware/xbox-series-x', summary: 'The fastest, most powerful Xbox ever.', specs: consoleSpecs('4K', 'Up to 120 fps', '1 TB or 2 TB', 'Discs and downloads. The Digital Edition has no disc drive', 'No')},
+  {slug: 'xbox-series-s', name: 'Xbox Series S', brand: 'Xbox', price: 118000, image: 'hardware/xbox-series-s', summary: 'The best value in gaming.', specs: consoleSpecs('1440p', 'Up to 120 fps', '512 GB or 1 TB', 'Downloads only', 'No')},
+  {slug: 'playstation-5-pro', name: 'PlayStation 5 Pro', brand: 'PlayStation', price: 180000, image: 'hardware/playstation-5-pro', summary: 'The pinnacle of PlayStation performance.', specs: consoleSpecs('4K', 'Up to 120 fps', '2 TB', 'Downloads. The disc drive is sold separately', 'No')},
+  {slug: 'playstation-5', name: 'PlayStation 5', brand: 'PlayStation', price: 160000, image: 'hardware/playstation-5', summary: 'The ultimate balance of power and performance.', specs: consoleSpecs('4K', 'Up to 120 fps', '825 GB or 1 TB', 'Discs and downloads. The Digital Edition has no disc drive', 'No')},
+  {slug: 'nintendo-switch', name: 'Nintendo Switch', brand: 'Nintendo', price: 84900, image: 'hardware/nintendo-switch', summary: 'Gaming without limits, anywhere you go.', specs: consoleSpecs('1080p on a TV, 720p on its own screen', null, '32 GB, plus a microSD card', 'Game cards and downloads', 'Yes, on a 6.2-inch screen')},
 ];
 
 type PartEntry = [slug: string, name: string, brand: string, price: number, summary: string, specs: Part['specs']];
 
-const cpu = (cores: string, threads: string, boost: string, socket: string): Part['specs'] => [['Cores', cores], ['Threads', threads], ['Maximum boost', boost], ['Socket', socket]];
+const cpu = (cores: string, threads: string, boost: string, socket: string, graphics = 'Yes'): Part['specs'] => [['Cores', cores], ['Threads', threads], ['Maximum boost', boost], ['Socket', socket], ['Built-in graphics', graphics]];
 const gpu = (memory: string, brandLine: string): Part['specs'] => [['Memory', memory], ['Series', brandLine], ['Interface', 'PCIe 4.0']];
 const board = (socket: string, chipset: string, form: string, memory?: string): Part['specs'] => [['Socket', socket], ['Chipset', chipset], ['Form factor', form], ...(memory ? ([['Memory', memory]] as Part['specs']) : [])];
 const ram = (capacity: string, kind: string, speed: string): Part['specs'] => [['Capacity', capacity], ['Type', kind], ['Speed', speed]];
@@ -110,7 +121,7 @@ const partEntries: Record<PartType, PartEntry[]> = {
     ['amd-ryzen-7-7800x3d', 'AMD Ryzen 7 7800X3D', 'AMD', 98000, 'Eight cores with 3D V-Cache, built for gaming.', cpu('8', '16', '5.0 GHz', 'AM5')],
     ['intel-core-i7-13700k', 'Intel Core i7-13700K', 'Intel', 89000, 'Unlocked 13th-generation processor with 16 cores.', cpu('16 (8 performance, 8 efficient)', '24', '5.4 GHz', 'LGA 1700')],
     ['amd-ryzen-5-7600', 'AMD Ryzen 5 7600', 'AMD', 62000, 'Six cores for a first AM5 build, with a cooler in the box.', cpu('6', '12', '5.1 GHz', 'AM5')],
-    ['intel-core-i5-13400f', 'Intel Core i5-13400F', 'Intel', 52000, 'Ten cores for a mid-range build. Needs a separate graphics card.', cpu('10 (6 performance, 4 efficient)', '16', '4.6 GHz', 'LGA 1700')],
+    ['intel-core-i5-13400f', 'Intel Core i5-13400F', 'Intel', 52000, 'Ten cores for a mid-range build. Needs a separate graphics card.', cpu('10 (6 performance, 4 efficient)', '16', '4.6 GHz', 'LGA 1700', 'No')],
   ],
   'Graphics cards': [
     ['nvidia-geforce-rtx-4090', 'NVIDIA GeForce RTX 4090', 'NVIDIA', 595000, 'The top of the RTX 40 series, for 4K with everything on.', gpu('24 GB GDDR6X', 'GeForce RTX 40')],

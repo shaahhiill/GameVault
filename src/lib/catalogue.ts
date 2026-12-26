@@ -1,4 +1,5 @@
 import {products, type Console, type Game, type Part, type Product} from '@/data/products';
+import {formatDate} from './format';
 
 export const bySlug = new Map(products.map((product) => [product.slug, product]));
 
@@ -21,6 +22,16 @@ export const section = {
 export function descriptor(product: Product): string {
   if (product.category === 'game') return product.genres.join(', ');
   return product.category === 'console' ? 'Console' : product.type.replace(/s$/, '');
+}
+
+/** The details shown on a product's page and in a comparison. */
+export function facts(product: Product): [label: string, value: string][] {
+  if (product.category !== 'game') return [['Brand', product.brand], ...product.specs];
+  return [
+    ['Platforms', product.platforms.join(', ')],
+    ['Genre', product.genres.join(', ')],
+    ['Released', product.released ? formatDate(product.released) : 'Date to be announced'],
+  ];
 }
 
 export const sorts = [
@@ -67,7 +78,7 @@ const searchIndex = products.map((product) => ({
       section[product.category].label,
       descriptor(product),
       ...(product.category === 'game' ? product.platforms : [product.brand]),
-      ...(product.category === 'part' ? product.specs.flat() : []),
+      ...(product.category === 'game' ? [] : product.specs.flat()),
     ].join(' '),
   ),
 }));
