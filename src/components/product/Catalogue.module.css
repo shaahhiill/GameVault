@@ -1,0 +1,42 @@
+.bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-3);
+}
+
+.bar > :last-child {
+  grid-column: 1 / -1;
+}
+
+.status {
+  justify-content: space-between;
+  min-height: var(--size-element-md);
+  margin-block: var(--spacing-4);
+  color: var(--color-text-secondary);
+}
+
+.figure {
+  width: 240px;
+  height: 180px;
+  margin-inline: auto;
+}
+
+@media (min-width: 40rem) {
+  .bar {
+    grid-template-columns: repeat(3, minmax(0, 15rem));
+  }
+
+  .bar > :last-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .bar {
+    grid-template-columns: repeat(2, minmax(0, 15rem)) minmax(0, 1fr) minmax(0, 15rem);
+  }
+
+  .bar > :last-child {
+    grid-column: 4;
+  }
+}

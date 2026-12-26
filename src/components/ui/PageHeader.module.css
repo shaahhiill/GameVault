@@ -1,0 +1,10 @@
+.header {
+  margin-bottom: var(--spacing-8);
+}
+
+.header p {
+  max-width: 52ch;
+  margin-top: var(--spacing-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}

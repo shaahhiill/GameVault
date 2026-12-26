@@ -1,0 +1,3 @@
+/* Loaded first, because the first mention sets the order. `site` sits below Astryx,
+   so the element styles in globals.css never restyle its components. */
+@layer reset, site, astryx-base, astryx-theme;

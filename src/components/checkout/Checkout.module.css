@@ -1,0 +1,125 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-10);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--spacing-10);
+  min-width: 0;
+}
+
+.group {
+  display: grid;
+  gap: var(--spacing-5);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: var(--spacing-5);
+  padding: 0;
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  align-self: start;
+  min-width: 0;
+  padding: var(--spacing-5);
+  border-radius: var(--radius-page);
+  background: var(--color-background-surface);
+}
+
+.summary h2 {
+  margin-bottom: var(--spacing-2);
+  font-size: var(--text-title);
+  letter-spacing: -0.01em;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.line strong {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lineTotal {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-3);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--color-border-emphasized);
+  font-size: var(--font-size-lg);
+}
+
+.total strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.notice {
+  margin-block: var(--spacing-5);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.figure {
+  width: 200px;
+  height: 160px;
+  margin-inline: auto;
+}
+
+.vault {
+  width: 100%;
+  max-width: 22rem;
+  height: 16rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--spacing-3) var(--spacing-6);
+}
+
+.facts dt {
+  color: var(--color-text-secondary);
+}
+
+.facts dd {
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: calc(var(--spacing-10) * 2);
+  }
+
+  .summary {
+    position: sticky;
+    top: calc(var(--header-height) + var(--spacing-6));
+    padding: var(--spacing-8);
+  }
+}
